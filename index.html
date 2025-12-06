@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Defender - Web Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Preload critical styles */
+        body { visibility: hidden; }
+        body.loaded { visibility: visible; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🚀 Space Defender</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">High Score:</span>
+                    <span id="highScore">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">Lives:</span>
+                    <span id="lives">3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+            <div id="startScreen" class="screen">
+                <h2>Space Defender</h2>
+                <p>Defend Earth from incoming asteroids!</p>
+                <p class="instructions">
+                    Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move<br>
+                    Press <strong>SPACE</strong> to shoot
+                </p>
+                <button id="startBtn" class="game-btn">Start Game</button>
+            </div>
+            <div id="gameOverScreen" class="screen hidden">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <button id="restartBtn" class="game-btn">Play Again</button>
+            </div>
+        </div>
+
+        <div class="controls-info">
+            <p>🎮 Controls: Arrow Keys / WASD to move | SPACE to shoot</p>
+        </div>
+    </div>
+
+    <script src="game.js" defer></script>
+    <script>
+        // Mark body as loaded for instant render
+        document.body.classList.add('loaded');
+    </script>
+</body>
+</html>
+
